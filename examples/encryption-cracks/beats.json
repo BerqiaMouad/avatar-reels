@@ -1,0 +1,12 @@
+{
+ "name": "CRYPTO",
+ "end": 30.4,
+ "shots": [
+  { "plate": "say/F_HOOK_al.mp4", "win": 0, "to": 4.36 },
+  { "plate": "say/H_ADMIT_al.mp4", "win": 4.36, "to": 10.2 },
+  { "plate": "say/S_PAD_al.mp4", "win": 10.2, "to": 14.36 },
+  { "plate": "say/H_LABS_al.mp4", "win": 14.36, "to": 22.6 },
+  { "plate": "say/T_CHROME_al.mp4", "win": 22.6, "to": 26.84 },
+  { "plate": "say/F_PAY_al.mp4", "win": 26.84 }
+ ]
+}

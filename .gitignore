@@ -1,0 +1,16 @@
+.env
+.venv/
+.models/
+sfx/lib/
+sfx/library.json
+me/*
+!me/README.md
+reels/*
+!reels/README.md
+**/renders/
+**/assets/v60/
+**/assets/m60/
+**/matte/
+**/edit60.mp4
+.DS_Store
+__pycache__/

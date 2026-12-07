@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crypto crack · sample grammar</title>
+<style>
+  @font-face { font-family: "ISI"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+  @font-face { font-family: "ISR"; src: url("assets/fonts/InstrumentSerif-Regular.ttf"); }
+  @font-face { font-family: "CLASH"; src: url("assets/fonts/ClashDisplay-700.ttf"); font-weight: 700; }
+  @font-face { font-family: "CLASH"; src: url("assets/fonts/ClashDisplay-600.ttf"); font-weight: 600; }
+  @font-face { font-family: "BSD"; src: url("assets/fonts/BigShouldersDisplay-Variable.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "IT"; src: url("assets/fonts/InterTight-Variable.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "IN"; src: url("assets/fonts/Inter-Variable.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "GOCHI"; src: url("assets/fonts/GochiHand-Regular.ttf"); }
+  html, body { margin: 0; background: #000; height: 100%; display: flex; align-items: center; justify-content: center; }
+  canvas { height: 100vh; aspect-ratio: 9/16; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="engine_s.js"></script>
+<script>
+"use strict";
+// cryptocrack = reels/nvda10q/v4.html grammar (the approved sample) via btccrash, content swapped.
+// plates: F_HOOK 0-4.36 | H_ADMIT -10.2 | S_PAD -14.36 | H_LABS -22.6 | T_CHROME -26.84 | F_PAY -end
+E.ay = 800;
+const LOGO = {}, LDS = ['openai', 'openai_mark', 'anthropic'].map(n => new Promise(r => { const i = new Image(); i.onload = () => i.decode().then(() => { LOGO[n] = i; r(); }); i.src = 'assets/logos/' + n + '.svg'; }));
+Promise.all(LDS).then(() => E.start(E => {
+  const { T, f, EZ, prog, clamp, lerp, F } = E;
+  const CUT = [4.36, 10.2, 14.36, 22.6, 26.84];
+  const END = 30.4;
+  const LEAD = '#3B362F', PALE = '#CFC8BA', W = E.W, H = E.H;
+  const TR = f(9);
+
+  // ---------- full-screen scenes ----------
+  const SC = {
+    gold: { in: T(3) - 0.06,  out: CUT[0] - 0.02, enter: 'whipR', exit: 'whipUp' },   // "shot down a rumor ... broke encryption"
+    rows: { in: T(24) - 0.06, out: CUT[1],        enter: 'whipL', exit: 'whipL' },    // "they won't say which lock"
+    cal:  { in: T(52) - 0.06, out: CUT[3],        enter: 'pageUp', exit: 'whipR' },   // "But they're moving ... years ahead of plan"
+  };
+  const SEAT = [
+    { a: 0,          b: SC.gold.in, cam: t => ({ z: lerp(1.0, 1.06, EZ.accent(clamp(t / 1.3))), x: 0, y: 0 }) },
+    { a: SC.gold.out, b: SC.rows.in, cam: t => ({ z: lerp(1.02, 1.09, EZ.inout(clamp((t - SC.gold.out) / 4.0))), x: 0, y: 0 }) },
+    { a: CUT[1],     b: CUT[2],     cam: t => ({ z: lerp(1.0, 1.06, EZ.inout(clamp((t - CUT[1]) / 4.2))), x: 0, y: 0 }) },
+    { a: CUT[2],     b: SC.cal.in,  cam: t => ({ z: lerp(1.0, 1.07, EZ.inout(clamp((t - CUT[2]) / 2.4))), x: 0, y: 0 }) },
+    { a: CUT[3],     b: CUT[4],     cam: t => ({ z: lerp(1.0, 1.06, EZ.inout(clamp((t - CUT[3]) / 4.2))), x: 0, y: 0 }) },
+    { a: CUT[4],     b: 99,         cam: t => ({ z: lerp(1.0, 1.10, EZ.inout(clamp((t - CUT[4]) / (END - CUT[4])))), x: 0, y: 0 }) },
+  ];
+  const cam = t => { let s = SEAT[0]; for (const q of SEAT) if (t >= q.a - f(0.01)) s = q; return E.cover(s.cam(Math.max(t, s.a))); };
+  const BUF = E.mk(), bg = BUF.getContext('2d');
+  // ---------- helpers (copied from nvda10q / the sample) ----------
+  const W2 = (tRef, sx, sy) => { const k = cam(tRef); return [E.ax + (sx - E.ax - k.x) / k.z, E.ay + (sy - E.ay - k.y) / k.z, k.z]; };
+  const fit = (txt, fontFn, w, ls = 0) => 200 * w / E.width(txt, fontFn(200), ls * 200);
+  function tone(c, t, i0, i1, x, y, size, o = {}) {
+    const font = o.font || F.serif(size), sp = E.width(' ', font), lh = size * 1.06; let cx = 0, cy = 0; const items = [];
+    for (let i = i0; i <= i1; i++) {
+      const w = E.WD[i].w.replace(/[.,:]/g, '') + (o.punct && i === i1 ? o.punct : ''), ww = E.width(w, font);
+      if ((o.breaks || []).includes(i)) { cx = 0; cy += lh; }
+      items.push([w, cx, cy, T(i) - 0.04]); cx += ww + sp;
+    }
+    const lines = Math.round(cy / lh) + 1, yTop = y - (lines - 1) * lh;
+    c.save(); c.font = font; c.textBaseline = 'alphabetic';
+    for (const [w, lx, ly, t0] of items) {
+      if (t < t0) continue; const p = EZ.out(clamp((t - t0) / f(9)));
+      const lineW = items.filter(q => q[2] === ly).reduce((m, q) => Math.max(m, q[1] + E.width(q[0], font)), 0);
+      const ax = o.align === 'right' ? x - lineW : o.align === 'center' ? x - lineW / 2 : x;
+      c.fillStyle = mixc(o.pale || PALE, o.color || LEAD, clamp((t - t0) / f(10))); c.globalAlpha = clamp(p * 1.6) * (o.alpha ?? 1);
+      c.fillText(w, ax + lx, yTop + ly + 8 * (1 - p));
+    }
+    c.restore(); c.globalAlpha = 1;
+  }
+  function mixc(a, b, p) { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), A = h(a), B = h(b);
+    return 'rgb(' + A.map((v, i) => Math.round(lerp(v, B[i], p))).join(',') + ')'; }
+  // giant word (Big Shoulders 900), registered to the head, fitted at its landing zoom; o.tOut = blur-out (7 f)
+  function giant(c, t, g) {
+    if (t < g.tLand - f(6)) return;
+    if (g.tOut && t > g.tOut + f(7)) return;
+    if (!g._w) { const [wx, wy, z] = W2(g.tLand, g.sx ?? 540, g.sy); g._w = [wx, wy, fit(g.txt, s => F.giant(s, 900), (g.wf || 0.74) * W / z, -0.01)]; }
+    const [wx, wy, size] = g._w, font = F.giant(size, 900), push = 1 + 0.025 * clamp((t - g.tLand) / 1.5);
+    c.save(); c.translate(wx, wy); c.scale(push, push); c.translate(-wx, -wy);
+    if (g.tOut && t > g.tOut) { const q = clamp((t - g.tOut) / f(7)); c.globalAlpha = 1 - q; c.filter = `blur(${(q * 18).toFixed(1)}px)`; }
+    E.riseLetters(c, g.txt, wx, wy, font, t, g.tLand - f(6), { align: 'center', rise: size * 0.81 * 0.75, color: g.color || E.INK, ls: -0.01 * size, cap: size, stagger: f(1.2), ease: E.bez(0.16, 1.1, 0.3, 1) });
+    c.restore(); return g._w;
+  }
+  function vansh(c, t, t0, t1, draw) {
+    if (t < t0 || t > t1 + f(7)) return; const pin = clamp((t - t0) / f(3)), pout = clamp((t - t1) / f(7));
+    c.save(); c.globalAlpha *= pin * (1 - pout); const b = (1 - pin) * 14 + pout * 18; if (b > 0.2) c.filter = `blur(${b.toFixed(1)}px)`; draw(c); c.restore();
+  }
+  // the sample's input bar
+  function bar(c, t, t0, txt, x0, y, w0, h, o = {}) {
+    if (t < t0) return; const p = EZ.card(clamp((t - t0) / f(16))), w = lerp(150, w0, p), x = x0 + (w0 - w) / 2, a = clamp((t - t0) / f(5));
+    c.save(); c.globalAlpha = a; c.shadowColor = 'rgba(5,6,9,0.22)'; c.shadowBlur = 40; c.shadowOffsetY = 18;
+    E.rr(c, x, y, w, h, h / 2); c.fillStyle = 'rgba(250,249,245,0.97)'; c.fill(); c.shadowColor = 'transparent';
+    c.lineWidth = 1; c.strokeStyle = 'rgba(17,19,23,0.10)'; c.stroke();
+    if (p > 0.75) {
+      const fo = F.ui(o.size || 50, 500), n = E.typeOn(c, txt, x + 58, y + h / 2 + (o.size || 50) * 0.36, fo, t, o.tType ?? t0 + 0.3, { fpc: o.fpc ?? 2, color: E.INK, spark: false });
+      if (n >= 1 && Math.floor((t - t0) * 60 / 16) % 2 === 0) { const cw = E.width(txt.slice(0, n), fo); c.fillStyle = E.INK; c.fillRect(x + 62 + cw, y + h / 2 - 24, 3, 48); }
+      const tL = o.tLock ?? t0 + 0.22, r = (h * 0.32) * EZ.out(clamp((t - tL) / f(6))), cx = x + w - h * 0.55, cy = y + h / 2;
+      if (o.glyph !== 'none') { c.fillStyle = E.OBS; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); }
+      if (o.glyph === 'send' && r > h * 0.2) { const s = r / (h * 0.32); c.strokeStyle = E.GOLD; c.lineWidth = 6 * s; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath(); c.moveTo(cx, cy + 13 * s); c.lineTo(cx, cy - 13 * s); c.moveTo(cx - 11 * s, cy - 3 * s); c.lineTo(cx, cy - 14 * s); c.lineTo(cx + 11 * s, cy - 3 * s); c.stroke(); }
+    }
+    c.restore();
+  }
+  const foot = (c, txt, dark) => { c.save(); c.font = F.ui(21, 500); c.fillStyle = dark ? 'rgba(244,242,236,0.55)' : 'rgba(17,19,23,0.55)'; c.fillText(txt, 66, 1490); c.restore(); };
+  function para(c, txt, font, x, y, maxW, lh) { c.font = font; const ws = txt.split(' '), sp = E.width(' ', font); let cx = x, cy = y; const pos = [];
+    for (const w of ws) { if (w === '\n') { cx = x; cy += lh; continue; } const ww = E.width(w, font); if (cx + ww > x + maxW && cx > x) { cx = x; cy += lh; } pos.push([w, cx, cy, ww]); cx += ww + sp; } return pos; }
+  // paragraph with a gold marker over word range [k0,k1] sweeping from tH over dH seconds; bold = font for the marked words
+  function marked(c, t, txt, x, y, w, font, bold, lh, k0, k1, tH, dH) {
+    const pos = para(c, txt, font, x, y, w, lh), sp = E.width(' ', font), n = k1 - k0 + 1;
+    pos.forEach(([wd, px, py, ww], i) => {
+      if (i >= k0 && i <= k1) { const j = i - k0, hp = clamp((t - (tH + j * dH / n)) / f(5));
+        if (hp > 0) { const size = parseFloat(font.match(/(\d+)px/)[1]); c.fillStyle = 'rgba(212,168,83,0.95)'; c.fillRect(px - 4, py - size * 0.86, (ww + (i < k1 ? sp : 0) + 8) * EZ.out(hp), size * 1.12); } }
+      c.font = font; c.fillStyle = '#0F1419'; c.fillText(wd, px, py);
+    });
+    return pos.length ? pos[pos.length - 1][2] + lh : y;
+  }
+  function chrome(c, x, y, w, h, url) {
+    c.shadowColor = 'rgba(5,6,9,0.22)'; c.shadowBlur = 50; c.shadowOffsetY = 24; E.rr(c, x, y, w, h, 26); c.fillStyle = '#FFFFFF'; c.fill(); c.shadowColor = 'transparent';
+    c.fillStyle = '#F1EEE7'; E.rr(c, x, y, w, 90, 26); c.fill(); c.fillRect(x, y + 60, w, 30); c.fillStyle = 'rgba(17,19,23,0.08)'; c.fillRect(x, y + 90, w, 1.5);
+    ['#E5675C', '#E9B949', '#6CC070'].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(x + 40 + i * 28, y + 45, 8, 0, 7); c.fill(); });
+    c.fillStyle = '#5B5E66'; c.font = F.ui(22, 500); c.textAlign = 'center'; c.fillText(url, x + w / 2 + 50, y + 54); c.textAlign = 'left';
+  }
+  // X post header: initials avatar (no photo), display name, check, handle
+  function xhead(c, x, y, ini, name, handle) {
+    c.fillStyle = '#1A1D22'; c.beginPath(); c.arc(x + 42, y + 42, 42, 0, 7); c.fill();
+    c.fillStyle = E.IVORY; c.font = F.ui(30, 700); c.textAlign = 'center'; c.fillText(ini, x + 42, y + 53); c.textAlign = 'left';
+    c.fillStyle = '#0F1419'; c.font = F.ui(36, 700); c.fillText(name, x + 104, y + 36); const nw = E.width(name, F.ui(36, 700));
+    c.fillStyle = '#3A3C40'; c.beginPath(); c.arc(x + 104 + nw + 22, y + 24, 14, 0, 7); c.fill();
+    c.strokeStyle = '#FFFFFF'; c.lineWidth = 3.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + 104 + nw + 15, y + 24); c.lineTo(x + 104 + nw + 20, y + 30); c.lineTo(x + 104 + nw + 30, y + 18); c.stroke();
+    c.fillStyle = '#536471'; c.font = F.ui(30, 400); c.fillText(handle, x + 104, y + 78);
+    c.font = F.ui(44, 700); c.fillStyle = '#0F1419'; c.fillText('𝕏', x + 836, y + 52);
+  }
+  const ASP = { openai: 1180 / 320, openai_mark: 1, anthropic: 1024.2 / 115 };
+  const TINT = {};
+  const tinted = (n, col) => { const k = n + col; if (TINT[k]) return TINT[k]; const i = LOGO[n], w = 1200, h = Math.round(w / ASP[n]), cv = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = cv.getContext('2d');
+    g.drawImage(i, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, w, h); return (TINT[k] = cv); };
+  // a logo lands like the giant words: overshoot scale-in + blur-in, slow push, optional blur-out. g = {n, col, t0, sx, sy (centre), wf (width / W), world, tOut}
+  function logo(c, t, g) {
+    if (t < g.t0 - f(1) || (g.tOut && t > g.tOut + f(7))) return;
+    if (!g._w) { if (g.world) { const [wx, wy, z] = W2(g.t0, g.sx, g.sy); g._w = [wx, wy, g.wf * W / z]; } else g._w = [g.sx, g.sy, g.wf * W]; }
+    const [x, y, w] = g._w, h = w / ASP[g.n], p = clamp((t - g.t0) / f(10)), ez = E.bez(0.16, 1.1, 0.3, 1);
+    const s = lerp(1.22, 1, ez(p)) * (1 + 0.025 * clamp((t - g.t0) / 1.5));
+    c.save(); c.globalAlpha *= clamp(p * 2.2); let b = (1 - clamp(p * 1.6)) * 14;
+    if (g.tOut && t > g.tOut) { const q = clamp((t - g.tOut) / f(7)); c.globalAlpha *= 1 - q; b = q * 18; }
+    if (b > 0.2) c.filter = `blur(${b.toFixed(1)}px)`;
+    c.translate(x, y); c.scale(s, s); c.drawImage(g.col ? tinted(g.n, g.col) : LOGO[g.n], -w / 2, -h / 2, w, h); c.restore();
+  }
+  // Google Chrome mark (drawn: tangent-cut red / yellow / green ring, white gap, blue core)
+  function chromeMark(c, x, y, R, rot = 0) {
+    const ri = R * 0.5, L = Math.sqrt(R * R - ri * ri), da = Math.atan2(L, ri), A = [-Math.PI, -Math.PI / 3, Math.PI / 3].map(a => a + rot), COL = ['#DB4437', '#F4B400', '#0F9D58'];
+    const P = a => [x + ri * Math.cos(a), y + ri * Math.sin(a)], Q = a => [x + ri * Math.cos(a) - L * Math.sin(a), y + ri * Math.sin(a) + L * Math.cos(a)];
+    for (let k = 0; k < 3; k++) { const a0 = A[k], a1 = A[(k + 1) % 3] + (k === 2 ? 2 * Math.PI : 0);
+      c.beginPath(); c.moveTo(...P(a0)); c.lineTo(...Q(a0)); c.arc(x, y, R, a0 + da, a1 + da); c.lineTo(...P(a1)); c.arc(x, y, ri, a1, a0, true); c.closePath(); c.fillStyle = COL[k]; c.fill(); }
+    c.beginPath(); c.arc(x, y, ri, 0, 7); c.fillStyle = '#FFFFFF'; c.fill(); c.beginPath(); c.arc(x, y, ri * 0.8, 0, 7); c.fillStyle = '#4285F4'; c.fill();
+  }
+  const CB = E.mk(), cbg = CB.getContext('2d');
+  function floatCard(c, t, t0, cx, cy, o, draw) {
+    if (t < t0) return;
+    const ex = q => 1 - Math.pow(2, -10 * q), dur = f(16), p = clamp((t - t0) / dur), e = p >= 1 ? 1 : ex(p);
+    const sp = p >= 1 ? 0 : Math.abs(ex(clamp(p + 0.04)) - ex(clamp(p - 0.04))) / 0.08 * W / dur / 60;
+    const yaw = (lerp(o.yaw0, o.yaw1, EZ.out(clamp((t - t0) / 0.8))) - 3 * clamp((t - t0 - 0.8) / 3)) * Math.PI / 180;
+    const s = 1 + 0.06 * clamp((t - t0) / 3), dx = lerp(o.fromX ?? -W, 0, e);
+    cbg.setTransform(1, 0, 0, 1, 0, 0); cbg.globalAlpha = 1; cbg.filter = 'none'; cbg.clearRect(0, 0, W, H); draw(cbg);
+    c.save(); c.translate(cx + dx, cy); c.rotate((o.roll || 0) * Math.PI / 180); c.transform(Math.cos(yaw), Math.sin(yaw) * 0.22, 0, 1, 0, 0); c.scale(s, s); c.translate(-cx, -cy);
+    if (sp > 1) E.dirBlur(c, CB, sp * 0.9, 0, 10); else c.drawImage(CB, 0, 0); c.restore();
+  }
+  const padlock = (c, x, y, s, col) => { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 7 * s; c.beginPath(); c.arc(x, y - 18 * s, 20 * s, Math.PI, 0); c.stroke();
+    E.rr(c, x - 30 * s, y - 20 * s, 60 * s, 48 * s, 8 * s); c.fill(); c.restore(); };
+
+  // ---------- scene: GOLD field + black silhouette + slam words: SHOT / DOWN ----------
+  const LG = { n: 'openai', t0: T(2) - 0.04, sx: 300, sy: 300, wf: 0.44 };
+  function drawGold(c, t) {
+    E.paper(c, '#D4A853', 0.05);
+    const s = 1 + 0.03 * clamp((t - SC.gold.in) / 1.6);
+    c.save(); c.translate(W / 2, H / 2); c.scale(s, s); c.translate(-W / 2, -H / 2);
+    const slam = (txt, x, y, size, t0, rot) => { if (t < t0) return; const p = clamp((t - t0) / f(5)), sc = lerp(1.35, 1, EZ.out(p));
+      c.save(); c.translate(x, y); c.rotate(rot * Math.PI / 180); c.scale(sc, sc); c.globalAlpha = clamp(p * 3);
+      c.font = F.giant(size, 900); c.letterSpacing = (-0.01 * size) + 'px'; c.fillStyle = E.OBS; c.fillText(txt, 0, 0); c.restore(); };
+    logo(c, t, LG);
+    slam('SHOT', 70, 800, fit('SHOT', s => F.giant(s, 900), 0.62 * W, -0.01), T(3) - 0.03, -5);
+    slam('DOWN.', 70, 1260, fit('DOWN.', s => F.giant(s, 900), 0.56 * W, -0.01), T(4) - 0.03, -5);
+    const cut = E.cutout(t, 'black');
+    c.save(); c.translate(W * 0.84, H * 1.0); c.scale(0.84, 0.84); c.translate(-W * 0.50, -H * 0.98); c.drawImage(cut, 0, 0); c.restore();
+    E.handText(c, 'rumor: AI broke encryption', 80, 1430, t, T(6), { size: 46, rot: -4, color: E.OBS });
+    c.restore();
+  }
+  // ---------- scene: OBSIDIAN rows "WHICH LOCK? ·" + glass card: algorithm named -> none ----------
+  const ROW = 'WHICH LOCK? · ', RW = ['WHICH', 'LOCK?', '·'];
+  function drawRows(c, t) {
+    E.paper(c, '#06070A', 0.2);
+    const tl = t - (SC.rows.in - TR), size = 250, font = F.giant(size, 900), rw = E.width(ROW, font, -0.01 * size);
+    const lit = t >= T(29) - 0.03 ? 1 : t >= T(28) - 0.03 ? 0 : -1;
+    const rowsAt = only => { for (let r = -3; r <= 3; r++) {
+      if ((r === 0) !== only) continue;
+      const dir = r % 2 ? 1 : -1, off = ((tl * (r ? 170 : 70) * dir) % rw + rw) % rw, y = H / 2 + r * size * 0.86 + size * 0.35;
+      for (let k = -2; k <= 2; k++) {
+        const x0 = -off + k * rw - 200;
+        if (r !== 0) { c.fillStyle = 'rgba(244,242,236,0.07)'; c.fillText(ROW, x0, y); continue; }
+        let xx = x0; ROW.split(' ').forEach(wd => { if (!wd) return; const word = wd + ' ', wi = RW.indexOf(wd);
+          c.fillStyle = wi === lit ? E.GOLD : wi >= 0 && wi < lit ? E.IVORY : 'rgba(244,242,236,0.30)'; c.fillText(word, xx, y); xx += E.width(word, font, -0.01 * size); });
+      }
+    } };
+    c.save(); c.translate(W / 2, H / 2); c.rotate(-12 * Math.PI / 180); c.translate(-W / 2, -H / 2); c.font = font; c.letterSpacing = (-0.01 * size) + 'px'; rowsAt(false); c.restore();
+    const cut = E.cutout(t, 'color');
+    c.save(); const g = c.createRadialGradient(W / 2, 1150, 60, W / 2, 1150, 620); g.addColorStop(0, 'rgba(212,168,83,0.28)'); g.addColorStop(1, 'rgba(212,168,83,0)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H); c.translate(0, 120); c.drawImage(cut, 0, 0); c.restore();
+    c.save(); c.translate(W / 2, H / 2); c.rotate(-12 * Math.PI / 180); c.translate(-W / 2, -H / 2); c.font = font; c.letterSpacing = (-0.01 * size) + 'px'; rowsAt(true); c.restore();
+    tone(c, t, 24, 27, 76, 232, 64, { color: E.IVORY, pale: '#55524C' });
+    const t0 = SC.rows.in - f(2), p = EZ.card(clamp((t - t0) / f(14)));
+    if (t >= t0) {
+      const w = 860, h = 250, x = W / 2 - w / 2, y = 290 + 30 * (1 - p);
+      c.save(); c.globalAlpha = clamp(p * 2); E.rr(c, x, y, w, h, 40); c.fillStyle = 'rgba(14,15,19,0.92)'; c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(212,168,83,0.7)'; c.stroke();
+      c.font = F.ui(26, 600); c.letterSpacing = '3px'; c.fillStyle = 'rgba(244,242,236,0.6)'; c.letterSpacing = '0px'; c.drawImage(tinted('openai', '#F4F2EC'), x + 50, y + 34, 150, 150 / ASP.openai); c.fillText('+', x + 216, y + 62); c.drawImage(tinted('anthropic', '#F4F2EC'), x + 250, y + 41, 230, 230 / ASP.anthropic); c.fillText('· DEC 5', x + 500, y + 62);
+      c.font = F.ui(30, 500); c.fillText('algorithm named:', x + 50, y + 118);
+      const done = t >= T(29) - 0.03, GL = 'ABCDEFGHKMNPRSTVXZ0123456789#', fr = Math.floor(t * 30);
+      const txt = done ? 'NONE' : Array.from({ length: 7 }, (_, i) => GL[(fr * 7 + i * 13) % GL.length]).join('');
+      c.font = F.clash(112); c.fillStyle = done ? E.GOLD : 'rgba(244,242,236,0.75)'; c.fillText(txt, x + 46, y + 214);
+      padlock(c, x + w - 110, y + 170, 1.5, done ? E.GOLD : 'rgba(244,242,236,0.5)');
+      c.restore();
+    }
+    foot(c, 'OpenAI + Anthropic joint disclosure, Dec 5 2026 · algorithm not named', true);
+  }
+  // ---------- scene: IVORY timeline, the plan moves from "years from now" to MID-2027 ----------
+  function drawCal(c, t) {
+    E.paper(c, '#F4F2EC', 0.035);
+    const s = 1 + 0.03 * clamp((t - SC.cal.in) / 5);
+    c.save(); c.translate(W / 2, H * 0.55); c.scale(s, s); c.translate(-W / 2, -H * 0.55);
+    c.save(); c.font = F.giant(330, 900); c.fillStyle = 'rgba(17,19,23,0.045)'; c.translate(-30, 1760); c.rotate(-90 * Math.PI / 180); c.fillText('QUANTUM-SAFE', 0, 0); c.restore();
+    tone(c, t, 52, 61, 76, 250, 64, { breaks: [57] });
+    // the line
+    const y = 1000, x0 = 110, x1 = 970, pIn = EZ.out(clamp((t - SC.cal.in) / f(16)));
+    c.fillStyle = 'rgba(17,19,23,0.85)'; c.fillRect(x0, y, (x1 - x0) * pIn, 6);
+    const ticks = ['NOW', 'MID-2027', '', '', 'YEARS FROM NOW'], tx = i => lerp(x0, x1, i / 4);
+    ticks.forEach((lb, i) => { if (pIn < i / 4) return; c.fillStyle = '#0F1419'; c.fillRect(tx(i) - 2, y - 20, 4, 46);
+      if (lb) { c.font = F.ui(30, 700); c.textAlign = i === 0 ? 'left' : i === 4 ? 'right' : 'center'; c.fillStyle = '#5B5E66'; c.fillText(lb, i === 0 ? x0 : i === 4 ? x1 : tx(i), y + 80); c.textAlign = 'left'; } });
+    // the plan pin: sits at "years from now", slides to mid-2027 on "twenty twenty-seven"
+    const tMove = T(63) - 0.04, q = EZ.inout(clamp((t - tMove) / (T(66) - tMove))), px = lerp(tx(4), tx(1), q);
+    if (t >= SC.cal.in + f(10)) { const pp = EZ.card(clamp((t - SC.cal.in - f(10)) / f(14)));
+      c.save(); c.globalAlpha = clamp(pp * 2); c.translate(px, y - 30 - 40 * (1 - pp));
+      c.fillStyle = q >= 1 ? E.GOLD : E.OBS; c.beginPath(); c.moveTo(0, 0); c.lineTo(-22, -34); c.lineTo(22, -34); c.closePath(); c.fill();
+      E.rr(c, -150, -150, 300, 116, 22); c.fill(); c.fillStyle = q >= 1 ? E.OBS : E.IVORY; c.font = F.ui(34, 800); c.textAlign = 'center';
+      c.fillText('THEIR MOVE', 0, -102); c.font = F.ui(28, 500); c.fillText(q >= 1 ? 'first half 2027' : 'the old pace', 0, -58); c.textAlign = 'left'; c.restore(); }
+    // giant date lands under the line
+    if (t >= T(65) - f(6)) giant(c, t, { txt: 'MID-2027', tLand: T(65) + 0.02, sx: 540, sy: 1420, wf: 0.80, color: E.INK });
+    if (t >= T(66) - 0.03) { const p2 = EZ.out(clamp((t - T(66) + 0.03) / f(8))); c.save(); c.globalAlpha = p2; c.font = F.serif(64); c.fillStyle = LEAD; c.fillText('years ahead of plan.', 110, 1560 + 10 * (1 - p2)); c.restore(); }
+    c.restore();
+    foot(c, 'OpenAI + Anthropic: post-quantum by H1 2027 · SecurityWeek, Dec 5 2026');
+  }
+  const SCN = { gold: drawGold, rows: drawRows, cal: drawCal };
+
+  // ---------- front cards ----------
+  // BleepingComputer headline (verbatim), marker on "confirm flaws"
+  const BC = 'Anthropic, OpenAI confirm flaws in cryptography securing the internet';
+  function bcCard(c, t, x, y, w) {
+    const h = 430;
+    c.save();
+    chrome(c, x, y, w, h, 'bleepingcomputer.com/news/security/');
+    c.fillStyle = '#2B6CB0'; c.font = F.ui(24, 800); c.letterSpacing = '2px'; c.fillText('BLEEPINGCOMPUTER · SECURITY', x + 50, y + 146); c.letterSpacing = '0px';
+    const fo = F.ui(50, 800), pos = para(c, BC, fo, x + 50, y + 214, w - 100, 62), tT = T(13) + 0.1, nCh = Math.floor((t - tT) * 40);
+    let used = 0; c.font = fo; c.fillStyle = '#0F1419';
+    for (const [wd, px, py] of pos) { if (used >= nCh) break; const k = Math.min(wd.length, nCh - used); c.fillText(wd.slice(0, k), px, py); used += wd.length + 1; }
+    if (used < BC.length && Math.floor(t * 4) % 2 === 0) { const lastW = pos.find((q, i) => pos.slice(0, i + 1).reduce((m, r) => m + r[0].length + 1, 0) >= nCh) || pos[0]; }
+    const tE = Math.max(T(17) - 0.04, tT + BC.length / 40), q = EZ.out(clamp((t - tE) / f(12)));
+    if (q > 0) { const a = pos[2], b = pos[3], ex0 = a[1] - 8, ex1 = b[1] + b[3] + 10, ecx = (ex0 + ex1) / 2, ecy = a[2] - 18;
+      c.save(); c.strokeStyle = '#E0352B'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.ellipse(ecx, ecy, (ex1 - ex0) / 2, 46, -0.04, -2.2, -2.2 + Math.PI * 2.08 * q); c.stroke(); c.restore(); }
+    c.restore();
+  }
+  // Chrome window: padlock in the address bar, stamp MAR 15 2027
+  function chromeCard(c, t, x, y, w) {
+    const h = 520;
+    c.save();
+    chrome(c, x, y, w, h, '');
+    E.rr(c, x + 140, y + 22, w - 280, 46, 23); c.fillStyle = '#FFFFFF'; c.fill(); chromeMark(c, x + w - 70, y + 45, 24);
+    padlock(c, x + 172, y + 54, 0.5, t >= T(75) - 0.04 ? '#C0392B' : '#5B5E66');
+    c.fillStyle = '#5B5E66'; c.font = F.ui(24, 500); c.fillText('yourbank.com'.slice(0, Math.max(0, Math.floor((t - T(72)) * 90))), x + 196, y + 54);
+    c.fillStyle = '#0F1419'; c.font = F.ui(40, 800); c.fillText('Certificates signed with', x + 50, y + 180); c.fillText('one common key type', x + 50, y + 232);
+    c.font = F.ui(36, 500); c.fillStyle = '#5B5E66'; c.fillText('stop being trusted on', x + 50, y + 290);
+    if (t >= T(81) - 0.03) { const q = clamp((t - T(81) + 0.03) / f(5)), sc = lerp(1.6, 1, EZ.out(q));
+      c.save(); c.translate(x + w / 2, y + 410); c.rotate(-6 * Math.PI / 180); c.scale(sc, sc); c.globalAlpha *= clamp(q * 3);
+      c.lineWidth = 8; c.strokeStyle = '#C0392B'; E.rr(c, -260, -62, 520, 124, 16); c.stroke();
+      c.font = F.giant(104, 900); c.fillStyle = '#C0392B'; c.textAlign = 'center'; c.fillText('MAR 15 2027', 0, 38); c.restore(); }
+    c.restore();
+  }
+  // ---------- transitions (copied from the sample) ----------
+  function screen(c, t) {
+    for (const [k, s] of Object.entries(SC)) {
+      if (t < s.in - TR || t >= s.out + (s.exit === 'none' ? 0 : TR)) continue;
+      bg.setTransform(1, 0, 0, 1, 0, 0); bg.globalAlpha = 1; bg.filter = 'none'; bg.clearRect(0, 0, W, H); SCN[k](bg, t);
+      const entering = t < s.in, p = entering ? (t - (s.in - TR)) / TR : (t - s.out) / TR;
+      if (t >= s.in && t < s.out) { c.drawImage(BUF, 0, 0); continue; }
+      const mode = entering ? s.enter : s.exit, seat = E.snap();
+      if (mode === 'whipL' || mode === 'whipR') {
+        const d = mode === 'whipL' ? -1 : 1, e = EZ.inout(p), sp = Math.abs(EZ.inout(clamp(p + 0.06)) - EZ.inout(clamp(p - 0.06))) / 0.12 * W / TR / 60;
+        c.clearRect(0, 0, W, H);
+        if (entering) { c.save(); c.translate(d * W * e, 0); E.dirBlur(c, seat, sp * 0.9, 0, 12); c.restore(); c.save(); c.translate(d * W * (e - 1), 0); E.dirBlur(c, BUF, sp * 0.9, 0, 12); c.restore(); }
+        else { c.save(); c.translate(d * W * e, 0); E.dirBlur(c, BUF, sp * 0.9, 0, 12); c.restore(); c.save(); c.translate(d * W * (e - 1), 0); E.dirBlur(c, seat, sp * 0.9, 0, 12); c.restore(); }
+      } else if (mode === 'whipUp') {
+        const e = EZ.inout(p), sp = Math.abs(EZ.inout(clamp(p + 0.06)) - EZ.inout(clamp(p - 0.06))) / 0.12 * H / TR / 60;
+        c.clearRect(0, 0, W, H); c.save(); c.translate(0, H * (1 - e)); E.dirBlur(c, seat, 0, sp * 0.9, 12); c.restore();
+        c.save(); c.translate(0, -H * e); E.dirBlur(c, BUF, 0, sp * 0.9, 12); c.restore();
+      } else if (mode === 'pageUp') {
+        const e = EZ.inout(p), sp = (EZ.inout(clamp(p + 0.06)) - EZ.inout(clamp(p - 0.06))) / 0.12 * H / TR / 60;
+        c.save(); c.fillStyle = `rgba(5,6,9,${0.10 * e})`; c.fillRect(0, 0, W, H); c.translate(0, H * (1 - e)); c.shadowColor = 'rgba(5,6,9,0.35)'; c.shadowBlur = 60; c.shadowOffsetY = -20;
+        E.dirBlur(c, BUF, 0, sp * 0.9, 12); c.restore();
+      }
+    }
+  }
+
+
+  // ---------- seated layers ----------
+  const L1 = { n: 'openai', t0: 0.0, sx: 540, sy: 360, wf: 0.66, world: true };
+  const L2 = { n: 'openai', t0: T(13) - 0.04, sx: 240, sy: 215, wf: 0.36 };
+  const L3 = { n: 'anthropic', t0: T(15) - 0.04, sx: 250, sy: 330, wf: 0.40 };
+  const G2 = { txt: 'CRACKS', tLand: T(21) + 0.02, sx: 795, sy: 560, wf: 0.30 };
+  const G3 = { txt: 'PADLOCK', tLand: T(35) + 0.02, sx: 760, sy: 700, wf: 0.36 };
+  const G4 = { txt: 'NO', tLand: T(49) + 0.02, sx: 770, sy: 560, wf: 0.26 };
+  const G8 = { txt: 'RELAX.', tLand: T(85) + 0.02, sx: 790, sy: 700, wf: 0.29, tOut: T(86) - 0.06 };
+  const G11 = { txt: 'HURRY', tLand: T(89) - 0.08, sx: 540, sy: 468, wf: 0.56 };
+  const fadeOut = (t, t1) => t > t1 ? 1 - clamp((t - t1) / f(7)) : 1;
+  const V = {
+    duration: END,
+    cam,
+    fx: t => {
+      const o = {};
+      const pk = (tj, a, b, top) => { const x = (t - (tj - f(a))) / f(a), y = (t - tj) / f(b); return x < 0 || y > 1 ? 0 : x <= 1 ? top * EZ.in(x) : top * (1 - EZ.out(y)); };
+      const bb = Math.max(pk(CUT[2], 5, 7, 34), pk(CUT[4], 5, 7, 34));   // blur bridges over the bare footage cuts
+      if (bb > 0) { o.bgBlur = bb; o.backBlur = bb; o.frontBlur = bb; }
+      for (const s of Object.values(SC)) if (t >= s.in - f(1) && t < s.out + f(1)) o.mb = 1;
+      for (const s of SEAT) if (Math.abs(t - s.a) < f(1.5)) o.mb = 1;
+      return o;
+    },
+    back: (c, t) => {
+      if (t < SC.gold.in) logo(c, t, L1);
+      if (t >= SC.gold.out && t < SC.rows.in) giant(c, t, G2);
+      if (t >= CUT[1] && t < CUT[2]) giant(c, t, G3);
+      if (t >= CUT[2] && t < SC.cal.in) giant(c, t, G4);
+      if (t >= CUT[4]) {
+        giant(c, t, G8);
+        const g = giant(c, t, G11);
+        if (g && t >= T(89) - 0.03) { const [wx, wy, size] = g, ww = E.width('HURRY', F.giant(size, 900), -0.01 * size), p = EZ.out(clamp((t - T(89) + 0.03) / f(8)));
+          c.save(); c.fillStyle = E.GOLD; c.fillRect(wx - ww / 2, wy + 18, ww * p, 16); c.restore(); }
+      }
+    },
+    front: (c, t) => {
+      if (t < SC.gold.in) tone(c, t, 0, 1, 76, 200, 70);
+      if (t >= SC.gold.out && t < SC.rows.in) {
+        logo(c, t, L2); logo(c, t, L3); tone(c, t, 16, 17, 76, 460, 66);
+        vansh(c, t, T(13) - f(6), SC.rows.in - f(4), c => floatCard(c, t, T(13) - f(6), 540, 1115, { yaw0: 22, yaw1: 8, roll: -3 }, cc => bcCard(cc, t, 60, 900, 960)));
+        foot(c, 'BleepingComputer, Dec 5 2026 · headline verbatim');
+      }
+      if (t >= CUT[1] && t < CUT[2]) {
+        tone(c, t, 30, 35, 76, 240, 66, { breaks: [33] });
+        vansh(c, t, T(38) - f(6), CUT[2] - f(6), c => bar(c, t, T(38) - f(6), 'your browser', 140, 1010, 800, 112, { size: 46, tType: T(37), fpc: 1.4, glyph: 'none' }));
+        vansh(c, t, T(40) - f(6), CUT[2] - f(6), c => bar(c, t, T(40) - f(6), 'your bank app', 140, 1146, 800, 112, { size: 46, tType: T(40), fpc: 1.4, glyph: 'none' }));
+        vansh(c, t, T(43) - f(6), CUT[2] - f(6), c => bar(c, t, T(43) - f(6), 'your crypto wallet', 140, 1282, 800, 112, { size: 46, tType: T(43), fpc: 1.4, glyph: 'none' }));
+      }
+      if (t >= CUT[2] && t < SC.cal.in) tone(c, t, 45, 51, 76, 240, 66, { breaks: [48] });
+      if (t >= CUT[3] && t < CUT[4]) {
+        if (t >= T(72) - 0.04) { const p = clamp((t - T(72) + 0.04) / f(12)), ez = E.bez(0.16, 1.1, 0.3, 1); c.save(); c.globalAlpha = clamp(p * 2.2);
+          if (p < 0.6) c.filter = `blur(${((1 - p / 0.6) * 12).toFixed(1)}px)`; chromeMark(c, 150, 250, 74 * lerp(1.3, 1, ez(p)), -2.2 * (1 - ez(p))); c.restore(); }
+        tone(c, t, 73, 75, 250, 280, 64);
+        vansh(c, t, T(72) - f(6), CUT[4] - f(6), c => floatCard(c, t, T(72) - f(6), 540, 1090, { yaw0: 25, yaw1: 10, roll: 2, fromX: W }, cc => chromeCard(cc, t, 60, 820, 960)));
+        foot(c, 'Chrome distrusts ECDSA P-256 CA keys from Mar 15 2027 · gHacks, Dec 6');
+      }
+      if (t >= CUT[4]) {
+        const sw = T(86) - 0.08;
+        if (t < sw + f(7)) tone(c, t, 83, 85, 76, 250, 70, { alpha: fadeOut(t, sw) });
+        if (t >= sw) tone(c, t, 86, 89, 76, 232, 70);
+      }
+    },
+    screen: (c, t) => screen(c, t),
+    sfx: () => {
+      const ev = [], add = (t, e, o = {}) => ev.push({ t: +t.toFixed(3), e, ...o });
+      add(0.0, 'giant-rise'); add(SC.gold.in - TR * 0.5, 'zoom-through');
+      add(T(3) - 0.03, 'keyword-land', { n: 0 }); add(T(4) - 0.03, 'keyword-land', { n: 1 }); add(T(6), 'label', { n: 1 });
+      add(SC.gold.out + TR * 0.5, 'zoom-through');
+      add(T(13) - 0.04, 'keyword-land', { n: 3 }); add(T(15) - 0.04, 'keyword-land', { n: 4 }); add(T(13) - f(6), 'card-birth'); add(T(17) - 0.04, 'strike'); add(G2.tLand - f(4), 'giant-rise');
+      add(SC.rows.in - TR * 0.5, 'zoom-through'); add(SC.rows.in - f(2), 'widget-birth');
+      add(T(26), 'counter-roll', { n: 1 }); [28, 29].forEach(w => add(T(w) - 0.03, 'tick', { n: w })); add(T(29) - 0.03, 'counter-land', { n: 2, last: true });
+      add(SC.rows.out + TR * 0.5, 'zoom-through');
+      add(G3.tLand - f(4), 'giant-rise');
+      [38, 40, 43].forEach((w, i) => { add(T(w) - f(6), 'widget-birth'); add(T(w), 'typing', { dur: 0.4 }); });
+      add(CUT[2], 'zoom-through-bloom'); add(G4.tLand - f(4), 'giant-rise');
+      add(SC.cal.in - TR * 0.5, 'card-slide', { n: 0 }); add(SC.cal.in + f(10), 'card-birth');
+      add(T(63) - 0.04, 'counter-roll', { n: 3 }); add(T(65) - f(4), 'giant-rise'); add(T(66) - 0.03, 'counter-land', { n: 4, last: true });
+      add(SC.cal.out + TR * 0.5, 'zoom-through');
+      add(T(72) - 0.04, 'keyword-land', { n: 5 }); add(T(72) - f(6), 'card-birth'); add(T(75) - 0.04, 'tick', { n: 75 }); add(T(81) - 0.03, 'keyword-land', { n: 2 });
+      add(CUT[4], 'zoom-through-bloom'); add(G8.tLand - f(4), 'giant-rise');
+      return ev;                                                    // HURRY = payoff (mix_v3 3rd arg)
+    },
+  };
+  window.PAYOFF = G11.tLand;
+  return V;
+}));
+</script>
+</body>
+</html>

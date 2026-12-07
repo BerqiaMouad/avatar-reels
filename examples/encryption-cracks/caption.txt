@@ -1,0 +1,11 @@
+OpenAI and Anthropic say their AI found cracks in the encryption that protects the internet.
+
+Days earlier, OpenAI had shot down a rumor that its AI broke encryption. Now both labs say researchers testing unreleased models separately found weaknesses in some of the cryptography the internet runs on. They won't name the algorithm, and they say there's no immediate threat to the public.
+
+What they're doing says more: both are moving their own systems to post-quantum encryption in the first half of 2027, critical systems first. Separately, Google says Chrome will stop trusting certificate authorities that use ECDSA P-256 keys from March 15, 2027. Nobody has confirmed the two are linked.
+
+Which lock would you want them to name first: your bank, your email or your crypto wallet?
+
+Sources: OpenAI and Anthropic joint disclosure (Dec 5, 2026) via SecurityWeek and BleepingComputer; Google Chrome root program via gHacks (Dec 6, 2026).
+
+#encryption #openai #anthropic #cybersecurity #ai
