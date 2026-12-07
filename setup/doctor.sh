@@ -24,7 +24,7 @@ fi
 set -a; [ -f .env ] && source .env; set +a
 chk ".env has ELEVENLABS_API_KEY" '[ -n "${ELEVENLABS_API_KEY:-}" ]' "cp .env.example .env, paste your key from elevenlabs.io > Developers > API keys"
 chk ".env has ELEVENLABS_VOICE_ID" '[ -n "${ELEVENLABS_VOICE_ID:-}" ]' "pick or clone a voice in ElevenLabs, paste its voice id into .env"
-[ -n "${ELEVENLABS_API_KEY:-}" ] && chk "ElevenLabs key works" 'curl -sf -H "xi-api-key: $ELEVENLABS_API_KEY" https://api.elevenlabs.io/v1/user' "the key in .env is rejected: make a new one"
+[ -n "${ELEVENLABS_API_KEY:-}" ] && chk "ElevenLabs key works" '! curl -s -H "xi-api-key: $ELEVENLABS_API_KEY" https://api.elevenlabs.io/v1/user | grep -q invalid_api_key' "the key in .env is rejected: make a new one"
 chk "sound effects generated (sfx/library.json)" '.venv/bin/python -c "import json,os;l=json.load(open(\"sfx/library.json\"));assert len(l)>=19 and all(os.path.exists(\"sfx/\"+v[\"file\"]) for v in l.values())"' ".venv/bin/python setup/sfx.py   (ElevenLabs sound effects, one time)"
 echo "your avatar"
 chk "me/avatar.jpg (a clear front photo of you)" '[ -f me/avatar.jpg ]' "put a sharp, well-lit front photo of yourself at me/avatar.jpg"

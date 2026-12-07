@@ -27,4 +27,6 @@ topic (fresh, not burned) → facts + script → voice + word timings → speaki
 
 See `CLAUDE.md` and `.claude/skills/new-reel/SKILL.md` for the full process, and `examples/encryption-cracks/` for a real reel's script, facts, shots and page.
 
+Contributions welcome: see CONTRIBUTING.md.
+
 MIT licensed. Bundled fonts are OFL; Clash Display is downloaded from Fontshare during setup.
